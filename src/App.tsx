@@ -105,7 +105,7 @@ function App() {
 
   const handleResumeDownload = () => {
     const link = document.createElement('a');
-    link.href = '/resume.pdf';
+    link.href = '/Nirmitha_MCA_CV.pdf';
     link.download = 'Nirmitha-N-Resume.pdf';
     document.body.appendChild(link);
     link.click();

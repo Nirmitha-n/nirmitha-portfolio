@@ -181,7 +181,7 @@ function App() {
                     <span className="text-lg font-semibold text-slate-900">Java Full Stack Developer</span>
                   </div>
                   <p className="mt-4 text-lg text-slate-600 sm:text-xl">
-                    MCA Graduate | Department Topper (CGPA: 9.45/10)
+                    MCA Graduate | Department Topper (CGPA:9.56/10)
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium text-slate-700">
                     <span className="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">Angular Developer</span>
@@ -249,7 +249,7 @@ function App() {
                 <img src={aboutImage} alt="About me illustration" className="h-full w-full rounded-[1.5rem] object-cover" />
               </div>
               <div>
-                <SectionHeading eyebrow="Profile" title="About Me" description="MCA Graduate and Department Topper with a CGPA of 9.45, possessing strong skills in Java, Angular, Python, MySQL, and Web Development. Experienced through software development internships and academic projects. Seeking an opportunity to contribute to innovative software solutions while continuously enhancing technical and professional expertise." />
+                <SectionHeading eyebrow="Profile" title="About Me" description="MCA Graduate and Department Topper with a CGPA of 9.56, possessing strong skills in Java, Angular, Python, MySQL, and Web Development. Experienced through software development internships and academic projects. Seeking an opportunity to contribute to innovative software solutions while continuously enhancing technical and professional expertise." />
               </div>
             </div>
           </Reveal>
@@ -262,7 +262,7 @@ function App() {
               {
                 title: 'Master of Computer Applications',
                 institution: 'Sir M. Visvesvaraya Institute of Technology',
-                details: 'CGPA: 9.45/10 • Department Topper',
+                details: 'CGPA: 9.56/10 • Department Topper',
               },
               {
                 title: 'Bachelor of Computer Applications',
@@ -434,7 +434,7 @@ function App() {
           <SectionHeading eyebrow="Beyond Code" title="Leadership & Interests" />
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {[
-              'MCA Department Topper (CGPA: 9.45/10)',
+              'MCA Department Topper (CGPA: 9.56/10)',
               'Led Throwball Teams in School and College',
               'Volunteered and Anchored in 5+ Tech Fests',
               'Runs a YouTube Channel on Lifestyle',

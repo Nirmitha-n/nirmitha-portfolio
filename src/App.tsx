@@ -16,7 +16,9 @@ import {
   FiDownload,
   FiMail,
   FiMapPin,
+  FiMoon,
   FiPhone,
+  FiSun,
   FiMenu,
   FiX,
 } from 'react-icons/fi';
@@ -68,6 +70,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -113,7 +116,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
+    <div className={`portfolio-shell theme-${theme} min-h-screen bg-white text-slate-800`}>
       <motion.div className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500" style={{ scaleX }} />
 
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-xl">
@@ -122,30 +125,45 @@ function App() {
             NIRMITHA
           </a>
 
-          <button
-            type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 md:hidden"
-            aria-label="Toggle navigation"
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-          >
-            {isMenuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
-          </button>
+          <div className="flex items-center gap-3 lg:gap-6">
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-blue-200 hover:text-blue-600"
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-pressed={theme === 'dark'}
+              onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
+            >
+              {theme === 'light' ? <FiMoon size={18} /> : <FiSun size={18} />}
+            </button>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`text-sm transition ${activeSection === item.id ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900'}`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 lg:hidden"
+              aria-label="Toggle navigation"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+            >
+              {isMenuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
+            </button>
+
+            <nav className="hidden items-center gap-6 lg:flex">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`text-sm transition ${activeSection === item.id ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900'}`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
 
         {isMenuOpen ? (
-          <div className="border-t border-slate-200 bg-white/95 px-4 py-4 shadow-sm md:hidden sm:px-6">
+          <div id="mobile-navigation" className="border-t border-slate-200 bg-white/95 px-4 py-4 shadow-sm lg:hidden sm:px-6">
             <div className="mx-auto flex max-w-7xl flex-col gap-2">
               {navItems.map((item) => (
                 <a
@@ -164,9 +182,7 @@ function App() {
 
       <main>
         <section id="home" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="relative overflow-hidden rounded-[2.5rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/40 p-8 shadow-[0_30px_70px_-30px_rgba(37,99,235,0.35)] lg:p-12">
-            <motion.div animate={{ y: [0, -10, 0], x: [0, 8, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} className="absolute -left-8 top-12 h-36 w-36 rounded-full bg-gradient-to-br from-blue-200/60 to-cyan-200/40 blur-3xl" />
-            <motion.div animate={{ y: [0, 12, 0], x: [0, -10, 0] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }} className="absolute right-0 top-0 h-44 w-44 rounded-full bg-gradient-to-br from-orange-100/80 to-blue-100/50 blur-3xl" />
+          <div className="hero-panel relative overflow-hidden rounded-[2.5rem] border border-slate-200 p-8 shadow-[0_30px_70px_-30px_rgba(37,99,235,0.35)] lg:p-12">
 
             <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal>
@@ -333,6 +349,21 @@ function App() {
                     items: ['TypeScript', 'Tailwind CSS', 'React', 'Bootstrap'],
                     icon: <SiTypescript className="text-blue-600" size={20} />,
                   },
+                  {
+                    title: 'AI Engineering',
+                    items: ['Google Gemini', 'LangChain', 'Retrieval-Augmented Generation (RAG)', 'Large Language Models (LLMs)', 'AI Agents'],
+                    icon: <FiCode className="text-blue-600" size={20} />,
+                  },
+                  {
+                    title: 'Engineering',
+                    items: ['Full Stack Development', 'Forward Deployed Engineering', 'Requirements Analysis', 'Stakeholder Interaction', 'Problem Discovery', 'Solution Development'],
+                    icon: <FiBriefcase className="text-blue-600" size={20} />,
+                  },
+                  {
+                    title: 'Backend & Tools',
+                    items: ['Spring Boot', 'Hibernate', 'SQL', 'Git'],
+                    icon: <FiCode className="text-blue-600" size={20} />,
+                  },
                 ].map((group, index) => (
                   <Reveal key={group.title} delay={index * 0.06}>
                     <motion.div whileHover={{ y: -4, scale: 1.01 }} className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -357,56 +388,117 @@ function App() {
 
         <section id="experience" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Professional Background" title="Experience" />
-          <Reveal>
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.10)] sm:p-10">
-              <div className="flex items-start gap-4">
-                <div className="rounded-2xl border border-blue-100 bg-blue-50 p-3 text-blue-600">
-                  <FiBriefcase size={22} />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold text-slate-900">Software Developer Intern</h3>
-                  <p className="mt-2 text-lg text-blue-600">Eastencher Software Private Limited</p>
-                  <ul className="mt-6 space-y-3 text-slate-600">
-                    <li>• Developed responsive web applications using Angular, HTML, CSS, Bootstrap, and JavaScript.</li>
-                    <li>• Implemented Angular Components, Services, Routing, Reactive Forms, and REST API integration.</li>
-                    <li>• Collaborated with backend developers to implement features and resolve integration issues.</li>
-                    <li>• Used Git and GitHub for version control and team collaboration.</li>
+          <div className="relative space-y-5 before:absolute before:bottom-8 before:left-[1.15rem] before:top-8 before:w-px before:bg-slate-200 sm:before:left-[1.35rem]">
+            {[
+              {
+                company: 'THINK41',
+                role: 'Full Stack Engineering Trainee',
+                period: 'November 2026 – December 2026',
+                details: [
+                  'Gained hands-on experience in end-to-end full-stack development, from requirements analysis to production-oriented workflows.',
+                  'Developed an internal AI-powered company knowledge assistant using Google Gemini, LangChain, and RAG.',
+                  'Explored Forward Deployed Engineering (FDE), focusing on translating business requirements into technical solutions.',
+                ],
+              },
+              {
+                company: 'Eastencher Software Private Limited',
+                role: 'Software Developer Intern',
+                period: '',
+                details: [
+                  'Developed responsive web applications using Angular, HTML, CSS, Bootstrap, and JavaScript.',
+                  'Implemented Angular Components, Services, Routing, Reactive Forms, and REST API integration.',
+                  'Collaborated with backend developers to implement features and resolve integration issues.',
+                  'Used Git and GitHub for version control and team collaboration.',
+                ],
+              },
+            ].map((experience, index) => (
+              <Reveal key={experience.company} delay={index * 0.08}>
+                <article className="relative ml-0 rounded-[1.5rem] border border-slate-200 bg-white p-6 pl-14 shadow-sm sm:ml-2 sm:p-8 sm:pl-16">
+                  <span className="absolute left-[0.88rem] top-8 z-10 flex h-3 w-3 items-center justify-center rounded-full border-2 border-blue-600 bg-slate-900 sm:left-[1.08rem]">
+                    <span className="h-1 w-1 rounded-full bg-blue-600" />
+                  </span>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-xl font-semibold text-slate-900 sm:text-2xl">{experience.role}</h3>
+                      <p className="mt-2 text-lg text-blue-600">{experience.company}</p>
+                    </div>
+                    {experience.period ? <p className="text-sm font-medium text-slate-500">{experience.period}</p> : null}
+                  </div>
+                  <ul className="mt-6 list-disc space-y-3 pl-5 text-slate-600 marker:text-blue-600">
+                    {experience.details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         <section id="projects" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Selected Work" title="Academic Projects" />
+          <SectionHeading eyebrow="Selected Work" title="Projects" />
           <div className="grid gap-6 lg:grid-cols-2">
             {[
               {
+                category: 'Academic Project',
                 title: 'Course Registration System',
                 tech: ['Java', 'JDBC', 'MySQL', 'Java Swing'],
+                details: [],
                 description:
                   'Developed a desktop application using Java Swing and JDBC with features including Login & Registration, Course Management, Profile View, and Logout.',
               },
               {
+                category: 'Academic Project',
                 title: 'IoT Enabled Road Accident Risk Prediction using Random Forest Machine Learning Algorithm',
                 tech: ['Python', 'Arduino Uno', 'Random Forest', 'Ultrasonic Sensor', 'Rain Sensor', 'LDR Sensor'],
+                details: [],
                 description:
                   'Developed an IoT-based accident risk prediction system integrating Arduino sensors with a Random Forest machine learning model for accident risk analysis.',
               },
+              {
+                category: 'AI Engineering',
+                title: 'Internal AI-Powered Company Knowledge Assistant',
+                tech: ['Python', 'Google Gemini', 'LangChain', 'RAG'],
+                description: '',
+                details: [
+                  'Developed an internal AI agent to help sales teams, employees, and team leads retrieve company project information.',
+                  'Integrated Google Gemini as the LLM to understand user queries and generate contextual responses.',
+                  'Implemented RAG to retrieve relevant information from internal company documents.',
+                  'Used LangChain to build the AI agent workflow and connect document retrieval with LLM capabilities.',
+                ],
+              },
+              {
+                category: 'FDE / Client Solution',
+                title: 'VRL Logistics – Stakeholder Discovery and Pilot Solution',
+                tech: [],
+                description: '',
+                details: [
+                  'Worked on an FDE project for VRL Logistics.',
+                  'Developed a Slack bot to interact with stakeholders and understand their day-to-day workflows and challenges.',
+                  'Gathered stakeholder responses to identify recurring problems and common operational issues.',
+                  'Analysed the collected insights to identify shared pain points.',
+                  'Presented a pilot solution to the clients based on the identified problems.',
+                ],
+              },
             ].map((project, index) => (
               <Reveal key={project.title} delay={index * 0.08}>
-                <motion.div whileHover={{ y: -4, scale: 1.01 }} className="rounded-[1.5rem] border border-slate-200 bg-white p-7 shadow-sm">
-                  <h3 className="text-xl font-semibold text-slate-900">{project.title}</h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.tech.map((item) => (
-                      <span key={item} className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm text-blue-700">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-5 text-base leading-7 text-slate-600">{project.description}</p>
-                </motion.div>
+                <motion.article whileHover={{ y: -4 }} className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">{project.category}</p>
+                  <h3 className="mt-3 text-xl font-semibold leading-snug text-slate-900">{project.title}</h3>
+                  {project.tech.length ? (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tech.map((item) => (
+                        <span key={item} className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm text-blue-700">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                  {project.description ? <p className="mt-5 text-base leading-7 text-slate-600">{project.description}</p> : null}
+                  {project.details.length ? (
+                    <ul className="mt-5 list-disc space-y-3 pl-5 text-base leading-7 text-slate-600 marker:text-blue-600">
+                      {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  ) : null}
+                </motion.article>
               </Reveal>
             ))}
           </div>
